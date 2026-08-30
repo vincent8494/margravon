@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480">
+<defs>
+  <radialGradient id="g" cx="50%" cy="45%" r="72%">
+    <stop offset="0%" stop-color="#DC382D" stop-opacity=".30"/>
+    <stop offset="60%" stop-color="#DC382D" stop-opacity=".08"/>
+    <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="400" height="480" fill="#0d0d0d"/>
+<rect width="400" height="480" fill="url(#g)"/>
+<g><ellipse cx="200" cy="144" rx="132" ry="40" fill="#DC382D" opacity="0.85"/>
+            <ellipse cx="200" cy="144" rx="132" ry="40" fill="none" stroke="#0a0a0a" stroke-width="5" opacity=".5"/><ellipse cx="200" cy="204" rx="132" ry="40" fill="#DC382D" opacity="0.69"/>
+            <ellipse cx="200" cy="204" rx="132" ry="40" fill="none" stroke="#0a0a0a" stroke-width="5" opacity=".5"/><ellipse cx="200" cy="264" rx="132" ry="40" fill="#DC382D" opacity="0.53"/>
+            <ellipse cx="200" cy="264" rx="132" ry="40" fill="none" stroke="#0a0a0a" stroke-width="5" opacity=".5"/><ellipse cx="200" cy="324" rx="132" ry="40" fill="#DC382D" opacity="0.37"/>
+            <ellipse cx="200" cy="324" rx="132" ry="40" fill="none" stroke="#0a0a0a" stroke-width="5" opacity=".5"/></g>
+</svg>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database Services — Design, Tuning, Migration & Recovery | Margravon</title>
+  <meta name="description" content="Database administration for PostgreSQL, MySQL, MongoDB and Redis: schema design, query tuning, migrations with tested rollback, and backup strategy that is actually restored on a schedule.">
+  <meta name="keywords" content="database administration, PostgreSQL, MySQL, MongoDB, Redis, schema design, query tuning, database migration, backup and recovery, replication">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Margravon">
+  <meta name="theme-color" content="#0a0a0a">
+  <!-- powered by margravon -->
+  <meta name="generator" content="powered by margravon">
+  <link rel="canonical" href="https://margravon.com/pages/databases.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Margravon">
+  <meta property="og:title" content="Database Services — Design, Tuning, Migration &amp; Recovery | Margravon">
+  <meta property="og:description" content="Database administration for PostgreSQL, MySQL, MongoDB and Redis: schema design, query tuning, migrations with tested rollback, and backup strategy that is actually restored on a schedule.">
+  <meta property="og:url" content="https://margravon.com/pages/databases.html">
+  <meta property="og:image" content="https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/cta-horizon.avif">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Database Services — Design, Tuning, Migration &amp; Recovery | Margravon">
+  <meta name="twitter:description" content="Database administration for PostgreSQL, MySQL, MongoDB and Redis: schema design, query tuning, migrations with tested rollback, and backup strategy that is actually restored on a schedule.">
+  <meta name="twitter:image" content="https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/cta-horizon.avif">
+
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/margravon-logo-transparent.png">
+  <link rel="stylesheet" href="../styles.css?v=18">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fragment+Mono&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Databases", "serviceType": "Databases", "description": "Database administration for PostgreSQL, MySQL, MongoDB and Redis: schema design, query tuning, migrations with tested rollback, and backup strategy that is actually restored on a schedule.", "url": "https://margravon.com/pages/databases.html", "provider": {"@type": "Organization", "name": "Margravon", "url": "https://margravon.com", "logo": "https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/margravon-logo-transparent.png", "email": "info@margravon.com", "telephone": "+254708996525", "description": "Integrated technology and business consultancy, engineered for measurable growth."}, "areaServed": {"@type": "Place", "name": "Worldwide"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "What we cover", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Schema Design", "description": "Data models built around real access patterns and the reports you have to produce."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Performance Tuning", "description": "Query analysis and indexing driven by measurement, not guesswork."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Migration", "description": "Moving between engines or versions with a tested rollback and a known downtime window."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Backup & Recovery", "description": "Backups that are restored on a schedule — an untested backup is not a backup."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Replication & Scale", "description": "Read replicas, partitioning, and capacity planning ahead of the growth curve."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Administration", "description": "Ongoing monitoring, upgrades, and access control as a managed service."}}]}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://margravon.com"}, {"@type": "ListItem", "position": 2, "name": "Technology", "item": "https://margravon.com/#technology"}, {"@type": "ListItem", "position": 3, "name": "Databases", "item": "https://margravon.com/pages/databases.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which databases do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "PostgreSQL, MySQL and MariaDB, MongoDB, and Redis for caching and queues. We work with managed services from the major cloud providers as well as self-hosted instances on your own hardware."}}, {"@type": "Question", "name": "Can you migrate us without downtime?", "acceptedAnswer": {"@type": "Answer", "text": "Usually. The approach depends on the source and target, but a typical migration runs both systems in parallel with replication, verifies row counts and checksums, then cuts over in a short window that has been rehearsed beforehand. Where genuinely zero downtime is not achievable, we tell you the expected window in advance rather than during."}}, {"@type": "Question", "name": "Our database has become slow. What does the diagnosis involve?", "acceptedAnswer": {"@type": "Answer", "text": "We start with the query log and the execution plans rather than the hardware. Most slowness is a missing index, a query that quietly got worse as the data grew, or lock contention — none of which is fixed by a bigger server, though a bigger server is often what gets bought first."}}, {"@type": "Question", "name": "Do you test our backups?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it is normally the first thing we check, because it is the item that most often fails. A restore is performed into an isolated environment, verified against the source, and timed, so you finish with a real recovery figure instead of an assumption."}}, {"@type": "Question", "name": "Can you work with our existing cloud provider and administrator?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We work inside whatever you already run, and alongside an in-house administrator where you have one. Handover notes are written for that person rather than only for us."}}]}</script>
+</head>
+<body class="subpage">
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Margravon home">
+        <img src="https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/margravon-logo-transparent.png" alt="Margravon logo" class="logo-img" width="140" height="38">
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Home</a>
+        <div class="nav-item has-drop">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Solutions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-drop">
+            <a href="it-solutions.html">IT Solutions</a>
+            <a href="business-consultancy.html">Business Consultancy</a>
+          </div>
+        </div>
+        <div class="nav-item has-drop">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Technology <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-drop">
+            <a href="development.html">Development</a>
+            <a href="databases.html" aria-current="page">Databases</a>
+            <a href="security.html">Security</a>
+          </div>
+        </div>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <article>
+      <header class="page-hero has-bg" style="--sec-img:url('../images/bg/lac-de-chesery.jpg')">
+        <div class="container">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="../index.html#technology">Technology</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Databases</span>
+          </nav>
+          <span class="mono-tag accent" data-anim="fade-up">Technology</span>
+          <h1 data-anim="fade-up" data-delay="80">Data that stays<br>fast and recoverable</h1>
+          <p class="page-lead" data-anim="fade-up" data-delay="160">Schema design, tuning, migration, and backup strategy. The unglamorous work that decides whether your systems are still usable at ten times the volume.</p>
+        </div>
+      </header>
+
+      <section class="page-intro has-bg" style="--sec-img:url('../images/bg/starry-cave.jpg')" aria-labelledby="intro-h">
+        <div class="container">
+          <div class="intro-grid">
+            <h2 id="intro-h" data-anim="fade-up">Schema decisions compound</h2>
+            <div class="intro-body" data-anim="fade-up" data-delay="100">
+            <p>Database problems rarely announce themselves. Queries get slower by milliseconds, backups quietly stop verifying, and a schema shortcut taken in month one becomes the reason a feature takes a quarter in year three.</p>
+            <p>We design for the shape of your data and the queries you will actually run, then verify the assumptions under realistic load rather than on an empty table.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-caps" aria-labelledby="caps-h">
+        <div class="container">
+          <h2 id="caps-h" data-anim="fade-up">What we cover</h2>
+        </div>
+        <div class="deck-scroll" data-deck>
+          <div class="deck-sticky">
+            <div class="deck">
+          <article class="deck-card has-img" style="--rot:-2.4deg;--card-img:url('https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/db/schema-design.png')">
+            <span class="deck-mark" aria-hidden="true"></span>
+            <h3>Schema Design</h3>
+            <p>Data models built around real access patterns and the reports you have to produce.</p>
+            <span class="deck-accent" aria-hidden="true"></span>
+          </article>
+          <article class="deck-card has-img" style="--rot:1.8deg;--card-img:url('https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/db/performance-tuning.jpg')">
+            <span class="deck-mark" aria-hidden="true"></span>
+            <h3>Performance Tuning</h3>
+            <p>Query analysis and indexing driven by measurement, not guesswork.</p>
+            <span class="deck-accent" aria-hidden="true"></span>
+          </article>
+          <article class="deck-card has-img" style="--rot:-1.2deg;--card-img:url('https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/db/migration.png')">
+            <span class="deck-mark" aria-hidden="true"></span>
+            <h3>Migration</h3>
+            <p>Moving between engines or versions with a tested rollback and a known downtime window.</p>
+            <span class="deck-accent" aria-hidden="true"></span>
+          </article>
+          <article class="deck-card has-img" style="--rot:2.6deg;--card-img:url('https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/db/backup-and-recovery.jpg')">
+            <span class="deck-mark" aria-hidden="true"></span>
+            <h3>Backup &amp; Recovery</h3>
+            <p>Backups that are restored on a schedule — an untested backup is not a backup.</p>
+            <span class="deck-accent" aria-hidden="true"></span>
+          </article>
+          <article class="deck-card has-img" style="--rot:-1.9deg;--card-img:url('https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/db/replication-and-scale.jpg')">
+            <span class="deck-mark" aria-hidden="true"></span>
+            <h3>Replication &amp; Scale</h3>
+            <p>Read replicas, partitioning, and capacity planning ahead of the growth curve.</p>
+            <span class="deck-accent" aria-hidden="true"></span>
+          </article>
+          <article class="deck-card has-img" style="--rot:1.3deg;--card-img:url('https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/db/administration.jpg')">
+            <span class="deck-mark" aria-hidden="true"></span>
+            <h3>Administration</h3>
+            <p>Ongoing monitoring, upgrades, and access control as a managed service.</p>
+            <span class="deck-accent" aria-hidden="true"></span>
+          </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-detail has-bg" style="--sec-img:url('../images/bg/aurora-ridge.jpg')" aria-labelledby="detail-h">
+        <div class="container">
+          <div class="detail-grid">
+            <h2 id="detail-h" data-anim="fade-up">Three failures we are usually called in for</h2>
+            <div class="detail-body">
+          <div class="detail-block" data-anim="fade-up" data-delay="0">
+            <h3>A schema decided in a hurry</h3>
+            <p>Most database pain traces back to a modelling decision made in the first fortnight, when the data was small and the shortcut was invisible. By the time it hurts, application code depends on it and the fix is no longer local. We would rather spend two days on the model than two months unpicking it.</p>
+          </div>
+          <div class="detail-block" data-anim="fade-up" data-delay="80">
+            <h3>Queries that only degrade at volume</h3>
+            <p>A query that returns instantly against ten thousand rows can take thirty seconds against ten million. We profile against realistic data volumes, index for the queries you actually run rather than the ones you might, and rewrite the ones no index can save.</p>
+            <p>Where the ceiling turns out to be the architecture rather than the query, replication and read splitting are the next step.</p>
+          </div>
+          <div class="detail-block" data-anim="fade-up" data-delay="160">
+            <h3>Backups nobody has restored</h3>
+            <p>An untested backup is a belief, not a recovery plan. We restore them on a schedule, time how long the restore takes, and write that number down — because the question during an outage is never whether a backup exists, it is how long you will be down. Access control and audit trails are covered under <a href="security.html">security</a>, and the applications above the data under <a href="development.html">development</a>.</p>
+          </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-steps has-bg" style="--sec-img:url('../images/bg/night-sky.jpg')" aria-labelledby="steps-h">
+        <div class="container">
+          <h2 id="steps-h" data-anim="fade-up">How we engage</h2>
+          <ol class="step-list">
+          <li class="step-row" data-anim="fade-up" data-delay="0">
+            <span class="step-n" aria-hidden="true">01</span>
+            <div class="step-text">
+              <h3>Audit</h3>
+              <p>Current schema, query profile, index usage, and backup posture assessed against real traffic.</p>
+            </div>
+          </li>
+          <li class="step-row" data-anim="fade-up" data-delay="70">
+            <span class="step-n" aria-hidden="true">02</span>
+            <div class="step-text">
+              <h3>Plan</h3>
+              <p>Findings ranked by risk and effort, so you can act on the top items first.</p>
+            </div>
+          </li>
+          <li class="step-row" data-anim="fade-up" data-delay="140">
+            <span class="step-n" aria-hidden="true">03</span>
+            <div class="step-text">
+              <h3>Execute</h3>
+              <p>Changes applied in tested stages with rollback at each step.</p>
+            </div>
+          </li>
+          <li class="step-row" data-anim="fade-up" data-delay="210">
+            <span class="step-n" aria-hidden="true">04</span>
+            <div class="step-text">
+              <h3>Monitor</h3>
+              <p>Alerting on the metrics that predict trouble rather than confirm it.</p>
+            </div>
+          </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="page-faq has-bg" style="--sec-img:url('../images/bg/sunrise-grass.jpg')" aria-labelledby="faq-h">
+        <div class="container">
+          <h2 id="faq-h" data-anim="fade-up">Common questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" data-anim="fade-up" data-delay="0">
+              <summary>Which databases do you work with?<span class="faq-mark" aria-hidden="true"></span></summary>
+              <div class="faq-a"><p>PostgreSQL, MySQL and MariaDB, MongoDB, and Redis for caching and queues. We work with managed services from the major cloud providers as well as self-hosted instances on your own hardware.</p></div>
+            </details>
+            <details class="faq-item" data-anim="fade-up" data-delay="60">
+              <summary>Can you migrate us without downtime?<span class="faq-mark" aria-hidden="true"></span></summary>
+              <div class="faq-a"><p>Usually. The approach depends on the source and target, but a typical migration runs both systems in parallel with replication, verifies row counts and checksums, then cuts over in a short window that has been rehearsed beforehand. Where genuinely zero downtime is not achievable, we tell you the expected window in advance rather than during.</p></div>
+            </details>
+            <details class="faq-item" data-anim="fade-up" data-delay="120">
+              <summary>Our database has become slow. What does the diagnosis involve?<span class="faq-mark" aria-hidden="true"></span></summary>
+              <div class="faq-a"><p>We start with the query log and the execution plans rather than the hardware. Most slowness is a missing index, a query that quietly got worse as the data grew, or lock contention — none of which is fixed by a bigger server, though a bigger server is often what gets bought first.</p></div>
+            </details>
+            <details class="faq-item" data-anim="fade-up" data-delay="180">
+              <summary>Do you test our backups?<span class="faq-mark" aria-hidden="true"></span></summary>
+              <div class="faq-a"><p>Yes, and it is normally the first thing we check, because it is the item that most often fails. A restore is performed into an isolated environment, verified against the source, and timed, so you finish with a real recovery figure instead of an assumption.</p></div>
+            </details>
+            <details class="faq-item" data-anim="fade-up" data-delay="240">
+              <summary>Can you work with our existing cloud provider and administrator?<span class="faq-mark" aria-hidden="true"></span></summary>
+              <div class="faq-a"><p>Yes. We work inside whatever you already run, and alongside an in-house administrator where you have one. Handover notes are written for that person rather than only for us.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-cta has-bg" style="--sec-img:url('../images/cta-horizon.avif')" aria-labelledby="cta-h">
+        <div class="container">
+          <div class="cta-inner">
+            <h2 id="cta-h" data-anim="fade-up">Start a conversation</h2>
+            <p data-anim="fade-up" data-delay="100">Tell us what you are trying to achieve and we will tell you what it takes.</p>
+            <a href="../index.html#contact" class="btn-outline" data-anim="fade-up" data-delay="200">GET IN TOUCH</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer" data-anim="fade-up">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="nav-logo" aria-label="Margravon home">
+            <img src="https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/margravon-logo-transparent.png" alt="Margravon logo" class="logo-img footer-logo" width="100" height="27">
+          </a>
+          <p>Integrated technology and business consultancy, engineered for measurable growth.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Company</h2>
+          <a href="../index.html#services">Our Services</a>
+          <a href="../index.html#why">Why Margravon</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h2>Solutions</h2>
+          <a href="it-solutions.html">IT Solutions</a>
+          <a href="business-consultancy.html">Business Consultancy</a>
+        </div>
+        <div class="footer-col">
+          <h2>Technology</h2>
+          <a href="development.html">Development</a>
+          <a href="databases.html">Databases</a>
+          <a href="security.html">Security</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="powered-by">Powered by <span class="margravon">Margravon</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="../nav.js?v=13"></script>
+  <script src="../page.js?v=13"></script>
+</body>
+</html>

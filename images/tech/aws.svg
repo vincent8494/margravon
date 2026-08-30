@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480">
+<defs>
+  <radialGradient id="g" cx="50%" cy="45%" r="72%">
+    <stop offset="0%" stop-color="#FF9900" stop-opacity=".30"/>
+    <stop offset="60%" stop-color="#FF9900" stop-opacity=".08"/>
+    <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="400" height="480" fill="#0d0d0d"/>
+<rect width="400" height="480" fill="url(#g)"/>
+<g>
+    <polygon points="200,100 325,172 325,314 200,386 75,314 75,172"
+             fill="none" stroke="#FF9900" stroke-width="7" opacity=".55"/>
+    <polygon points="200,100 325,172 200,244 75,172" fill="#FF9900" opacity=".8"/>
+    <polygon points="75,172 200,244 200,386 75,314" fill="#FF9900" opacity=".45"/></g>
+</svg>
