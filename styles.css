@@ -534,7 +534,7 @@ section {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/vision-moon-forest.jpg') center center / cover no-repeat;
+  background: url('https://res.cloudinary.com/nqrb5id4/image/upload/margravon/vision-moon-forest.jpg') center center / cover no-repeat;
   filter: blur(2px) brightness(0.44);
   transform: scale(1.05);
   z-index: 0;
@@ -608,7 +608,7 @@ section {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/statement-bg.jpg') center center / cover no-repeat;
+  background: url('https://res.cloudinary.com/nqrb5id4/image/upload/margravon/statement-bg.jpg') center center / cover no-repeat;
   filter: blur(2px) brightness(0.44);
   transform: scale(1.05);
   z-index: 0;
@@ -882,7 +882,7 @@ section {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/trust-galaxy.jpg') center center / cover no-repeat;
+  background: url('https://res.cloudinary.com/nqrb5id4/image/upload/margravon/trust-galaxy.jpg') center center / cover no-repeat;
   filter: blur(2px) brightness(0.44);
   transform: scale(1.05);
   z-index: 0;
@@ -1172,7 +1172,7 @@ section {
 .cta-atmos {
   position: absolute;
   inset: 0;
-  background: url('https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/cta-horizon.avif') center center / cover no-repeat;
+  background: url('https://res.cloudinary.com/nqrb5id4/image/upload/margravon/cta-horizon.avif') center center / cover no-repeat;
   pointer-events: none;
 }
 
@@ -1360,7 +1360,7 @@ section {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('https://res.cloudinary.com/dv5pkmyd/image/upload/margravon/footer-mountains.jpg') center center / cover no-repeat;
+  background: url('https://res.cloudinary.com/nqrb5id4/image/upload/margravon/footer-mountains.jpg') center center / cover no-repeat;
   filter: blur(3px) brightness(0.42);
   transform: scale(1.05);
   z-index: 0;
