@@ -232,6 +232,31 @@ img { max-width: 100%; display: block; }
   overflow: hidden;
 }
 
+/* Hero photo: same treatment as the sub-page .page-hero.has-bg (lighter
+   blur/brightness than mid-page sections, wash fading into the section below).
+   Negative z-index keeps both layers under #bgCanvas and .hero-grid — the hero
+   is its own stacking context via the shared section { z-index:1 } rule. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://res.cloudinary.com/nqrb5id4/image/upload/f_auto,q_auto/margravon/bg/home-background.jpg') center center / cover no-repeat;
+  filter: blur(1.5px) brightness(0.56);
+  transform: scale(1.05);
+  z-index: -1;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+              rgba(10, 10, 10, 0.38) 0%,
+              rgba(10, 10, 10, 0.36) 58%,
+              var(--bg) 100%);
+  z-index: -1;
+}
+
 #bgCanvas {
   position: absolute;
   top: 0; left: 0;
