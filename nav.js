@@ -85,22 +85,35 @@
       navToggle.classList.toggle('open', open);
       navLinks.classList.toggle('open', open);
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       document.body.style.overflow = open ? 'hidden' : '';
       if (!open) closeAll(null);
     });
 
+    const closeMenu = () => {
+      if (!navLinks.classList.contains('open')) return;
+      navToggle.classList.remove('open');
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Open menu');
+      document.body.style.overflow = '';
+      closeAll(null);
+    };
+
     // only real links close the overlay — dropdown triggers must not
     navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navToggle.classList.remove('open');
-        navLinks.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-        closeAll(null);
-      });
+      link.addEventListener('click', closeMenu);
     });
+
+    // an open overlay locks page scrolling, so it must not survive a rotation
+    // or resize into the desktop layout, where there is no button to close it
+    desktop.addEventListener('change', () => { if (desktop.matches) closeMenu(); });
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
   }
 
-  // dropdowns opened on mobile shouldn't stay open when we cross to desktop
-  window.addEventListener('resize', () => closeAll(null), { passive: true });
+  // dropdowns opened on mobile shouldn't stay open when we cross to desktop.
+  // Listen for the breakpoint itself, not every resize: phones fire resize
+  // whenever the address bar shows or hides, which snapped an open submenu shut.
+  desktop.addEventListener('change', () => closeAll(null));
 })();
