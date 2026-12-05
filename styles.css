@@ -1917,8 +1917,10 @@ section {
   .nav-logo { position: relative; z-index: 1001; }
 
   /* ----- hero: headline left, stripes right, then the sub-line and button
-     right-aligned underneath — the desktop's left-to-right diagonal ----- */
-  .hero { min-height: 100svh; }
+     right-aligned underneath — the desktop's left-to-right diagonal.
+     Content height, not 100svh: the full-viewport reserve left a dead band
+     of bare photo under the CTA on phones ----- */
+  .hero { min-height: auto; }
 
   .hero-grid {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -2122,34 +2124,38 @@ section {
   .scroll-top { right: var(--gutter); bottom: 20px; width: 44px; height: 44px; }
 
   /* ----- services marquee ----- */
-  /* too narrow for three columns — stack label, cylinder, description */
+  /* the desktop row, compressed: label up top, then the ticker and the live
+     description side by side — not the old full-width stack */
   .services-marquee {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
+    flex-wrap: wrap;
+    column-gap: clamp(10px, 3.4vw, 16px);
+    row-gap: 4px;
     padding: 26px var(--gutter) 22px;
   }
-  .marquee-label { width: auto; }
+  .marquee-label { width: 100%; }
   .svc-label { font-size: clamp(12px, 3.5vw, 14px); padding-bottom: 8px; }
-  .svc-desc { width: auto; text-align: left; }
-  .svc-desc.swapping { transform: translateY(6px); }
-  /* every description fits in two lines from 360px up; holding that height
-     keeps the sections below from moving each time the text swaps */
-  .svc-desc-text { font-size: clamp(13px, 3.6vw, 14px); min-height: calc(1.65em * 2); }
-  /* the 100px edge fades would swallow a 180px scene */
+  .svc-desc { flex: 1 1 0; min-width: 0; width: auto; text-align: left; }
+  /* the row's height is fixed by the 140px scene — at this size every
+     description stays within five lines (≤140px with the name above), so
+     the sections below don't move when the text swaps */
+  .svc-desc-text { font-size: clamp(12px, 3.3vw, 13.5px); min-height: calc(1.65em * 4); }
+  /* the 100px edge fades would swallow a 140px scene */
   .services-marquee::before,
-  .services-marquee::after { height: 44px; }
+  .services-marquee::after { height: 36px; }
   .cylinder-scene {
-    height: 180px;
+    flex: 0 0 55%;
+    height: 140px;
     perspective: 600px;
     perspective-origin: 50% 50%;
   }
-  /* perspective(600) scales faces by 1.224 — max safe width is 81.7% */
-  .cylinder { width: 80%; }
-  .cyl-face { gap: 10px; }
-  .m-thumb { width: 28px; height: 28px; border-radius: 6px; }
-  .m-thumb svg { width: 14px; height: 14px; }
-  .svc-name { font-size: clamp(18px, 6vw, 28px); }
+  /* faces orbit closer in (translateZ 80 vs 110) so the ring stays short;
+     perspective(600) then scales the front face by 1.154 — keep the
+     cylinder under 86.6% of the scene so it isn't clipped */
+  .cylinder { width: 85%; }
+  .cyl-face { gap: 6px; transform: rotateX(calc(var(--i) * 45deg)) translateZ(80px); }
+  .m-thumb { width: clamp(18px, 5.4vw, 22px); height: clamp(18px, 5.4vw, 22px); border-radius: 6px; }
+  .m-thumb svg { width: 12px; height: 12px; }
+  .svc-name { font-size: clamp(12px, 3.9vw, 16px); }
 
   .cursor-glow { display: none; }
 }
