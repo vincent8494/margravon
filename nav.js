@@ -1,5 +1,5 @@
 // Shared navbar behaviour for index.html and every page under /pages.
-// Owns: scroll state, the mobile overlay, and the Solutions/Technology dropdowns.
+// Owns: scroll state, the phone menu panel, and the Solutions/Technology dropdowns.
 (function () {
   const navbar = document.getElementById('navbar');
   const navToggle = document.getElementById('navToggle');
@@ -78,15 +78,19 @@
     if (!e.target.closest('.nav-item.has-drop')) closeAll(null);
   });
 
-  // ===== mobile overlay =====
+  // ===== phone menu =====
+  // On phones the links are a compact panel that drops from the three-line
+  // button. It covers only part of the screen, so the page stays scrollable
+  // behind it and a tap anywhere outside closes it.
   if (navToggle && navLinks) {
+    navToggle.setAttribute('aria-controls', 'navLinks');
+
     navToggle.addEventListener('click', () => {
       const open = !navLinks.classList.contains('open');
       navToggle.classList.toggle('open', open);
       navLinks.classList.toggle('open', open);
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      document.body.style.overflow = open ? 'hidden' : '';
       if (!open) closeAll(null);
     });
 
@@ -96,17 +100,24 @@
       navLinks.classList.remove('open');
       navToggle.setAttribute('aria-expanded', 'false');
       navToggle.setAttribute('aria-label', 'Open menu');
-      document.body.style.overflow = '';
       closeAll(null);
     };
 
-    // only real links close the overlay — dropdown triggers must not
+    // only real links close the panel — dropdown triggers must not
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', closeMenu);
     });
 
-    // an open overlay locks page scrolling, so it must not survive a rotation
-    // or resize into the desktop layout, where there is no button to close it
+    // pointerdown, not click: iOS Safari does not send click for a tap on
+    // plain page content, so a click listener would never see the outside tap
+    document.addEventListener('pointerdown', (e) => {
+      if (!navLinks.classList.contains('open')) return;
+      if (navLinks.contains(e.target) || navToggle.contains(e.target)) return;
+      closeMenu();
+    });
+
+    // the open state must not carry over into the desktop layout, where the
+    // links sit in the bar and there is no button to close anything
     desktop.addEventListener('change', () => { if (desktop.matches) closeMenu(); });
 
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
